@@ -2,6 +2,10 @@
 
 4,617 trades reached a target. A simulated account had zero WLD to sell against its long. Test why, then see two orders compete for the same units.
 
+**[Open the live demo](https://aftertheorder.ai-ve.uk/)** and select **Try 00:17:32**. The exit limit changes from zero to 24.10 WLD. All four experiments run in your browser without an account.
+
+**[Watch the 75-second walkthrough](https://www.youtube.com/watch?v=oZqGDTUD7CY)** with English narration and captions. It follows the same four experiments.
+
 ## Run offline
 
 Download and extract the repository ZIP. Open [prototype/index.html](prototype/index.html) locally in a browser with JavaScript enabled. The repository preview shows source code. The downloaded page needs no installation, account, server, API key or network connection. It contains the derived data and fits the models locally.
