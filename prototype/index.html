@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>After the Order | Can the account exit?</title>
+<style>
+@font-face{font-family:Digits;src:local("Malgun Gothic"),local("맑은 고딕");unicode-range:U+0030-0039}
+@font-face{font-family:Digits;src:local("Malgun Gothic Bold"),local("맑은 고딕 Bold");font-weight:700;unicode-range:U+0030-0039}
+:root{--ink:#101c31;--blue:#204bcc;--mid:#485971;--line:#ced6e2;--paper:#f6f8fc;--light:#e5edff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.44 Digits,Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+h1,h2,p,figure,dl,dd{margin:0}
+h1,.brand,.big{font-family:Digits,"Arial Black",Arial,sans-serif;letter-spacing:-.045em}
+main,nav{max-width:1150px;margin:auto;padding:0 32px}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,.row,.barheads,.actions,.options,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{min-height:68px}
+.brand{font-size:20px;gap:10px}
+a{color:var(--blue);text-underline-offset:3px}
+nav a{font-weight:bold;font-size:15px;padding:12px 0}
+.intro{padding:34px 0 24px}
+.stamp{color:var(--blue);font-weight:bold;letter-spacing:.065em;font-size:13px;text-transform:uppercase}
+h1{font-size:clamp(32px,4.1vw,51px);line-height:1.12;margin:8px 0 12px;text-wrap:balance}
+.intro p{font-size:18px;color:var(--mid);max-width:62ch}
+.intro .stamp{font-weight:400;color:var(--mid);text-transform:none;letter-spacing:.02em}
+.lab{display:grid;grid-template-columns:1.57fr 1fr;grid-template-areas:"chart result" "controls result";background:white;border:1px solid var(--line);border-radius:16px;overflow:clip}
+figure,.controls,.receipt,.exposure{padding:24px 28px}
+h2,legend{font-size:21px;font-weight:700;letter-spacing:-.025em;line-height:1.23}
+figure{grid-area:chart}
+small,.note,figcaption{font-size:14px;line-height:1.38;color:var(--mid)}
+.plot{display:flex;gap:3%;align-items:flex-end;height:140px;margin:8px 0 4px;border-bottom:1px solid var(--line)}
+.bucket{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:15px;gap:3px;font-weight:bold}
+.bar{background:#8a9aae;width:83%;border-radius:4px 4px 0 0}
+.active .bar{background:var(--blue)}
+.active{color:var(--blue)}
+.barheads{gap:3%;font-size:13px;color:var(--mid);text-align:center}
+.barheads span{flex:1}
+figcaption{margin-top:12px;max-width:62ch}
+#overlap{display:block;color:var(--ink);font-size:15px}
+.controls{grid-area:controls;border-top:1px solid var(--line)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+button,input,select{accent-color:var(--blue);cursor:pointer}
+select{font:inherit;color:var(--ink);background:white;border:1px solid #7c8daa;border-radius:7px;min-height:44px;padding:6px}
+button{font:inherit;font-weight:bold;border:1px solid #b9c6dc;color:var(--blue);background:white;border-radius:8px;min-height:44px;padding:8px 14px}
+button:hover{background:var(--light);border-color:var(--blue)}
+button:active{background:#d5e2ff}
+button:disabled{color:#58667b;background:var(--paper);cursor:default}
+:focus-visible{outline:3px solid #b84800;outline-offset:3px}
+input[type=range]{width:100%;height:44px;margin:0}
+input[type=checkbox]{width:19px;height:19px;margin:0;flex-shrink:0}
+#time{font-size:21px;letter-spacing:.01em;color:var(--blue);font-weight:bold}
+.nudge{display:flex;gap:8px}
+.nudge button{padding:4px 12px;min-width:52px}
+.options{margin:13px 0 12px;gap:10px}
+.options label{display:flex;align-items:center;gap:8px;flex:1;cursor:pointer;min-height:46px;font-size:15px}
+.actions{justify-content:flex-start;flex-wrap:wrap}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.primary:hover,.primary:active{background:#153695}
+.results{grid-area:result;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.receipt{background:var(--ink);color:white;flex:1}
+.receipt .stamp{color:#afc9ff}
+.big{font-size:clamp(46px,4.6vw,64px);line-height:1.35}
+.units{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0;padding-bottom:4px}
+.units span{color:#d6e2fc;font-size:16px}
+.meter{height:10px;background:#526079;border-radius:6px;margin:10px 0 16px;overflow:hidden}
+#used{background:#abcbff;height:100%}
+#reason{font-size:17px;margin:12px 0;color:#fff;line-height:1.4}
+.receipt small{color:#cedaf0}
+.lab .receipt p:not(#reason){margin-top:8px;color:#c2d9ff;font-weight:bold;font-size:15px}
+.exposure{background:#eef3fc}
+.exposure>.row{margin:10px 0 4px;flex-wrap:wrap}
+.exposure p{margin:9px 0 0}
+dt,dd{font-size:15px}
+dd{font-weight:bold;white-space:nowrap}
+dl .row{border-bottom:1px solid #c7d2e4;padding:9px 0}
+dl .row:last-child{border:none}
+#effect{line-height:1.37;color:#213556;font-size:15px}
+.proof{margin-top:22px;padding:26px 28px;background:white;border-radius:16px;border:1px solid var(--line)}
+.proof p{max-width:63ch;margin:10px 0;color:var(--mid)}
+.proof .row{align-items:flex-start}
+.proof h2{font-size:25px}
+.study{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-block:1px solid var(--line);padding:22px 0;margin-top:20px}
+.study table{margin-top:0}
+.study .note{margin-bottom:0}
+details{padding:18px 0;border-bottom:1px solid var(--line)}
+details:not([open])>:not(summary){display:none}
+summary{cursor:pointer;color:var(--blue);font-weight:bold;padding:10px 0}
+table{width:100%;font-size:15px;border-collapse:collapse;margin:14px 0}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+footer{padding:25px 0 40px;color:var(--mid);font-size:14px;max-width:65ch}
+.switcher{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:20px}
+.switcher button{background:none;color:var(--mid);border-color:transparent;text-align:left}
+.switcher button:hover{background:white}
+.switcher [aria-pressed=true]{background:var(--light);border-color:#a0b5ef;color:#183eae}
+.switcher span{font-weight:400;margin-right:8px;font-size:14px}
+.split{display:grid;grid-template-columns:1.45fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:clip;background:white}
+.sheet{padding:26px 28px;min-width:0}
+.sheet .row,.sheet .options{flex-wrap:wrap}
+.sheet select{max-width:100%}
+.sheet h2{margin-bottom:12px}
+.sheet p,.sheet table{margin:14px 0 0}
+.sheet .actions{margin:12px 0}
+.sheet output{font-size:21px;font-weight:bold;color:var(--blue)}
+.split .receipt h2{color:#b4cdff;font-size:16px;letter-spacing:0;margin-bottom:10px}
+.split .receipt p{font-weight:400;margin:14px 0;font-size:16px;color:#e7efff}
+.split .receipt .answer{font-size:26px;font-weight:700;line-height:1.19;color:white;margin:9px 0}
+.split .receipt .line{border-top:1px solid #495a72;padding-top:20px;margin-top:22px}
+.split .receipt .row{gap:8px;flex-wrap:wrap}
+.receipt select{max-width:100%;width:100%;margin:12px 0 0}
+.highlight{background:#e9f0ff;color:#153695;font-weight:bold}
+.pool{display:flex;background:#dde5f3;height:18px;border-radius:4px;overflow:hidden;margin:13px 0}
+.pool span{background:var(--blue)}
+.pool span+span{background:#60a9bf}
+.pool.double{background:linear-gradient(90deg,#90a3bf 49.7%,transparent 49.7% 50.3%,#90a3bf 50.3%)}
+.pool.wait{background:repeating-linear-gradient(45deg,#dae4f5,#dae4f5 6px,#edf3fb 6px,#edf3fb 12px)}
+.sheet .ledger{margin:18px 0;padding-block:16px;border-block:1px solid var(--line)}
+.sheet .ledger p:first-child{margin-top:0}
+.sheet label,.receipt label{font-weight:bold}
+.proof .study:first-child{border:0;padding:0;margin:0}
+.sheet .note{max-width:60ch}
+.sheet .note strong{color:var(--ink)}
+.receipt dl .row{border-color:#465977}
+.receipt dd{font-size:17px}
+.receipt dt{color:#cee0fa}
+.receipt .stamp{line-height:1.3}
+@media(max-width:920px){
+ .split{grid-template-columns:1.15fr 1fr}
+ .switcher button{padding-inline:8px;font-size:15px}
+ .sheet{padding:20px}
+}
+@media(max-width:870px){
+ .lab{grid-template-columns:1fr 1fr}
+ main,nav{padding:0 18px}
+ .controls,figure,.receipt,.exposure,.proof{padding:20px}
+ .options,.proof>.row{flex-wrap:wrap}
+ .options label{flex-basis:100%}
+ .options{gap:0}
+ .study{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:740px){
+ .switcher{grid-template-columns:repeat(2,1fr);margin-top:12px;gap:3px}
+ .switcher span{margin-right:5px;font-size:12px}
+ .switcher button{padding:7px 5px;font-size:14px}
+ .split{grid-template-columns:minmax(0,1fr)}
+ .sheet{padding:18px}
+ .split .receipt .answer{font-size:23px}
+ .split .receipt p{font-size:15px}
+ .sheet .row{gap:8px}
+ .sheet .actions button{flex:1;padding-inline:7px}
+ .lab{grid-template-columns:minmax(0,1fr);grid-template-areas:"out" "controls" "chart" "position"}
+ .results{display:contents}
+ figure{border-top:1px solid var(--line)}
+ .lab .receipt{grid-area:out}
+ .exposure{grid-area:position}
+ nav{min-height:56px}
+ .brand{font-size:17px;gap:6px}
+ nav a{font-size:14px}
+ .intro{padding:21px 0 17px}
+ .intro p,#reason{font-size:16px}
+ .stamp{font-size:12px}
+ .plot{height:100px;margin-top:10px}
+ .barheads,.bucket{font-size:13px}
+ .units{margin:2px 0}
+ #reason{margin:8px 0}
+ .meter{margin:9px 0}
+ h2,legend,#time{font-size:18px}
+ .proof h2{font-size:22px}
+ .controls,figure,.receipt,.exposure,.proof{padding:18px}
+ .actions,.options{gap:6px}
+ .actions button{font-size:14px;padding:8px 11px}
+ .actions .primary{flex-grow:1}
+ .actions button:last-child{flex-basis:100%}
+ .row,.actions{flex-wrap:wrap}
+ .nudge{gap:6px}
+ table{font-size:14px}
+ th,td{padding:8px 3px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Case navigation">
+<div class="brand"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path fill="#204bcc" d="M0 27V13h6v14zm10 0V1h6v26zm10 0V7h6v20z"/><path d="M0 20H30" stroke="white" stroke-width="3"/></svg>After the Order</div>
+<a href="#proof" id="proofLink">See the proof ↓</a>
+</nav>
+</header>
+<main>
+<div role="group" aria-label="Experiments" class="switcher">
+<button aria-controls="original" aria-pressed="true"><span>01</span>Price replay</button>
+<button aria-controls="partial" aria-pressed="false"><span>02</span>Partial buy</button>
+<button aria-controls="shared" aria-pressed="false"><span>03</span>Two exits</button>
+<button aria-controls="markets" aria-pressed="false"><span>04</span>31 markets</button>
+</div>
+<section id="original" aria-labelledby="replayTitle">
+<div class="intro">
+<div class="stamp">WLDUSDT · 09 Sep 2025 · UTC</div>
+<h1 id="replayTitle">4,617 trades. Could we exit?</h1>
+<p>A price-only backtest credits a 61.78 WLD sale. Did the simulated account have a net long to reduce when the price qualified?</p>
+</div>
+<div class="lab">
+<figure>
+<h2>Trades at or above 1.9270 USDT</h2>
+<div class="plot" id="plot" aria-hidden="true"></div>
+<div class="barheads" aria-hidden="true"><span>17:28</span><span>17:29</span><span>17:30</span><span>17:31</span><span>17:32</span></div>
+<figcaption><strong id="overlap"></strong>UTC minutes and seconds after midnight. Blue marks a net long before any exit fills.</figcaption>
+</figure>
+<div class="controls">
+<div class="row"><h2><label for="activation">Add the new long at</label></h2><output id="time" for="activation"></output></div>
+<input type="range" min="60" max="1200" value="1200" step="1" id="activation">
+<div class="row">
+<div class="nudge"><button id="back" aria-label="One second earlier">−1 s</button><button id="next" aria-label="One second later">+1 s</button></div>
+<button id="edge">Try 00:17:32</button>
+</div>
+<fieldset aria-label="Counterfactual changes to earlier positions">
+<div class="options">
+<label><input type="checkbox" id="sep3">Omit Sep 3 short</label>
+<label><input type="checkbox" id="sep4">Omit Sep 4 short</label>
+</div>
+</fieldset>
+<div class="actions"><button class="primary" id="solve">Find minimum changes</button><button id="reset">Reset</button></div>
+</div>
+<div class="results" role="status" aria-live="polite" aria-atomic="true">
+<div class="receipt">
+<div class="row"><div class="stamp">Exit upper bound</div><span id="edits"></span></div>
+<div class="units"><strong class="big" id="cap"></strong><span>/ 61.78 WLD</span></div>
+<div class="meter"><div id="used"></div></div>
+<strong id="summary"></strong>
+<p id="reason"></p>
+<small>Market prices cannot confirm an individual fill.</small>
+<p id="miss" hidden>Odd-second training misses this exit by one second.</p>
+<p id="gapMiss" hidden>With 00:17 hidden, the rule says no. Equally good cutoffs disagree.</p>
+<p id="uncertain" hidden>The earliest cutoff agrees with the replay. Other equally good cutoffs disagree.</p>
+<p id="verifyTime" hidden></p>
+</div>
+<div class="exposure">
+<h2>What changes at 04:20?</h2>
+<div class="row"><label for="fill">Assumed exit fill</label>
+<select id="fill">
+<option value="0">Zero WLD</option><option value="10">10 WLD</option>
+<option value="max">At the limit</option><option value="unknown">Unknown</option>
+</select></div>
+<dl>
+<div class="row"><dt>Keep unfilled units</dt><dd id="hold"></dd></div>
+<div class="row"><dt>Retire on price touch</dt><dd id="retire"></dd></div>
+</dl>
+<p id="effect"></p>
+</div>
+</div>
+</div>
+<section id="proof" class="proof">
+<div class="row">
+<div><h2>How many assumptions have to change?</h2>
+<p id="minimum"></p></div>
+<button id="single">Best single change</button>
+</div>
+<p>Change the arrival second or omit either short. One second and ten minutes each count as one change. Both omissions count as two. Market prices stay fixed.</p>
+<div class="study">
+<div>
+<h2>When does the rule fail?</h2>
+<p>Each omitted short earns one vote. Arriving by a cutoff earns another. The browser learns the cutoff and the number of votes needed for a full exit.</p>
+<p>One test hides alternate arrival seconds. Another hides all arrivals from 00:17:00 to 00:17:59. Both tests keep the market trades visible.</p>
+<button id="challenge">Replay a missed exit</button>
+</div>
+<div>
+<table aria-label="Held-out tests of full capacity">
+<thead><tr><th>Hidden arrivals</th><th>Alternate</th><th>00:17</th></tr></thead>
+<tbody id="scores"></tbody></table>
+<p class="note" id="ties"></p>
+<p id="coverage"></p>
+<p class="note">Clock + size requires arrival by the last qualifying trade and enough final inventory. The fitted rule uses the earliest cutoff. Deferring when tied rules disagree leaves fewer cases to judge.</p>
+</div>
+</div>
+<details>
+<summary>Inspect the position history and timestamps</summary>
+<p>Each leg has a reference value of 5,000 ÷ 84 USDT. A long and a short offset each other in this simulated one-way account. The Sep 7 long has the lowest exit price and gets first use of the net long.</p>
+<table aria-label="Baseline position history"><thead><tr><th>Date</th><th>Rank / 31</th><th>USDT</th><th>WLD</th></tr></thead><tbody id="legs"></tbody></table>
+<p>The first print at or above the target was at 00:17:28.798. The last before the review was at 00:17:32.767. The second-by-second counts were 197, 1,501, 1,695, 771 and 453. From 00:20 to just before 04:20, the high was 1.8951. The price reached the target again at 06:47:57.314.</p>
+<p>The review at 04:20 uses closed minutes up to 04:00. Both the review time and the time the new long arrives are simulated. If a rule retires the whole leg, matching a negative target would require a separate opening trade. A reduce-only sale cannot open a short.</p>
+<p>For example, move the clock to 00:17:32 with both shorts in place. If 10 WLD sell, 14.10 remain long. If all 24.10 sell, none remain long. In both cases the price-trigger rule sets the same target of 37.68 WLD short.</p>
+</details>
+<details>
+<summary>Check the search and its limits</summary>
+<table aria-label="Exhaustive search"><thead><tr><th>Changes</th><th>Cases</th><th>Full size</th><th>Best WLD</th></tr></thead><tbody id="search"></tbody></table>
+<p>Across 4,564 simulations, price alone made 1,437 errors, the clock alone made 1,141 and final inventory alone made 296. The combined check misses cases where both shorts are absent and the old long already covers the exit. All tests use the same market event. They measure agreement with the simulator.</p>
+<p>We fit on even seconds and test on odd seconds, then swap and pool the results. Hiding 00:17 is a separate test on a subset of the same grid. Try 00:17:32 with one short omitted, then move one second earlier. The exact calculation is unchanged, but the rule trained on odd seconds changes its answer.</p>
+<p>Arrival can move from 00:01:00 to 00:20:00 in whole seconds. The new long arrives before any trades in that second. Each unit can be sold only once. Omissions leave that capital idle. We ignore lot rounding, queue priority, market impact and competing orders. No returns or fees are estimated.</p>
+<p>We ranked 31 perpetual futures daily by seven-day returns, using only past closes. The top three formed the longs and the bottom three the shorts. Each lasted up to 14 days. Of 1,575 long signals with complete windows from January 2025 through June 2026, 15 reached twice their reference price. We picked this case after looking at the data. It cannot estimate the frequency of execution failures.</p>
+</details>
+</section>
+</section>
+<section id="partial" hidden aria-labelledby="partialTitle">
+<div class="intro">
+<div class="stamp">WLDUSDT · 09 Sep 2025 · 00:16:59 UTC</div>
+<h1 id="partialTitle">Same votes. Different exits.</h1>
+<p>The model sees an early buy and one omitted short. If just 9 of the planned 37.93 WLD arrive, which account can cover all 61.779 WLD?</p>
+</div>
+<div class="split">
+<div class="sheet">
+<div class="row"><label for="buy">Buy filled by 00:16:59</label><output id="amount" for="buy"></output></div>
+<input id="buy" type="range" min="0" max="3793" step="1" value="900">
+<div class="actions"><button id="nine" class="primary">Try 9</button><button id="ten">Try 10</button><button id="allBuy">Full order</button><button id="unknownBuy">Unknown</button></div>
+<table aria-label="Two accounts with one omission"><thead><tr><th>Short omitted</th><th>Sep 3</th><th>Sep 4</th></tr></thead>
+<tbody id="pair"></tbody></table>
+<p class="note">The original rule learned from fully filled buys. It counts omitted shorts without checking their sizes. Quantities are WLD, rounded for display.</p>
+</div>
+<div class="receipt" role="status" aria-live="polite" aria-atomic="true">
+<h2>What to check</h2><p class="answer" id="buyDecision"></p>
+<p id="buyWhy"></p>
+<h2 class="line">Forced decisions across the grid</h2>
+<p class="answer" id="floor"></p><p id="refit"></p>
+</div>
+</div>
+<div class="proof" id="partial-proof"><div class="study">
+<div><h2>Why does 9 matter?</h2>
+<p id="thresholds"></p><p>The two short sizes differ by 0.724 WLD. This changes the answer at 9 WLD.</p></div>
+<div><h2>Can more training help?</h2>
+<p>Each conflicting pair has the same arrival time and omission count but opposite labels. A rule forced to answer both must miss at least one. The browser refits all 3,423 rules whenever the buy changes.</p>
+<p class="note">This stress test deliberately varies a simulated fill. Its error count is not a market failure rate.</p></div>
+</div></div>
+</section>
+<section id="shared" hidden aria-labelledby="sharedTitle">
+<div class="intro">
+<div class="stamp">WLDUSDT · 09 Sep 2025 · UTC</div>
+<h1 id="sharedTitle">Two exits share 24.10 WLD.</h1>
+<p>Keep both longs at 04:20 with no exit fills. At 10:21 both targets qualify together. How much can the second order still use?</p>
+</div>
+<div class="split">
+<div class="sheet">
+<div class="row"><label for="priority">First claim</label>
+<select id="priority"><option value="7">Sep 7 long</option><option value="8">Sep 8 long</option></select></div>
+<div class="row ledger"><label for="firstFill">Final fill on first order</label>
+<select id="firstFill"><option value="max">At the limit</option><option value="10">10 WLD</option><option value="0">Zero WLD</option><option value="unknown">Unknown</option></select></div>
+<div class="row"><strong>Checked separately</strong><strong id="duplicated"></strong></div>
+<div class="pool double" aria-hidden="true"></div>
+<div class="row"><strong>One shared position</strong><strong id="pooled"></strong></div>
+<div class="pool" id="pool" aria-hidden="true"><span id="spent"></span><span id="free"></span></div>
+<p class="note" id="legend"></p>
+</div>
+<div class="receipt" role="status" aria-live="polite" aria-atomic="true">
+<h2 id="nextClaim"></h2><p class="answer" id="left"></p>
+<dl><div class="row"><dt id="firstLabel"></dt><dd id="taken"></dd></div>
+<div class="row"><dt id="secondLabel"></dt><dd id="remaining"></dd></div></dl>
+<p id="sharedCheck"></p>
+</div>
+</div>
+<div class="proof" id="shared-proof"><div class="study">
+<div><h2>When did prices qualify?</h2>
+<table aria-label="Later market observations in UTC">
+<thead><tr><th>Leg</th><th>Target</th><th>First after 04:20</th></tr></thead>
+<tbody><tr><td>Sep 7</td><td>1.9270</td><td>06:47:57.314</td></tr>
+<tr><td>Sep 8</td><td>2.0638</td><td>10:21:09.373</td></tr></tbody></table></div>
+<div><h2>Why can priority change?</h2>
+<p>The first print at 2.0638 USDT or higher clears both price tests. We assume the original 00:20 addition, no earlier sale and no other position change. We assign priority at that print. This is a simulated allocation, independent of exchange queue priority.</p></div>
+</div></div>
+</section>
+<section id="markets" hidden aria-labelledby="marketsTitle">
+<div class="intro">
+<div class="stamp">31 perpetual futures · daily signals · UTC</div>
+<h1 id="marketsTitle">Does the shortfall recur?</h1>
+<p>Check the net long at the first price touch in each 14-day window. Compare the original screen with five later months.</p>
+</div>
+<div class="split">
+<div class="sheet">
+<div class="row"><label for="gain">Price gain required</label>
+<select id="gain"><option value="100">+100% (primary)</option><option value="50">+50%</option><option value="25">+25%</option></select></div>
+<table aria-label="Original and later signal samples"><thead><tr><th>First touch</th><th>Original</th><th>Later</th></tr></thead><tbody id="marketRows"></tbody></table>
+<p class="note" id="marketNote"></p>
+</div>
+<div class="receipt">
+<h2>Inspect one signal</h2>
+<label for="period">Signal window</label>
+<select id="period"><option value="0">Original · Jan 2025 to Jun 2026</option><option value="1">Later · Jul to Nov 2026</option></select>
+<p><label for="sample">Instrument and signal date</label>
+<select id="sample"></select></p>
+<div role="status" aria-live="polite" aria-atomic="true">
+<p id="sampleResult" class="answer"></p>
+<dl><div class="row"><dt>First touch</dt><dd id="touchDay"></dd></div>
+<div class="row"><dt>Claim</dt><dd id="sampleClaim"></dd></div>
+<div class="row"><dt>Signed net</dt><dd id="sampleNet"></dd></div>
+<div class="row"><dt>Exit limit</dt><dd id="sampleCap"></dd></div></dl>
+<p id="sampleCheck"></p>
+</div></div>
+</div>
+<div class="proof" id="markets-proof"><div class="study">
+<div><h2>What is being tested?</h2>
+<p>Price alone credits every touch. We compare the requested units with a one-way account at that moment. We roll at 00:20, using minute bars when the first hour straddles the roll. No earlier exit is deducted in this isolated test. Never sum these limits.</p></div>
+<div><h2>What stays uncertain?</h2>
+<p>Signals overlap. One price move can trigger several targets. The later window checks the inventory constraint, not the WLD classifier. The three gains reuse the same signals and are reported separately.</p>
+<p class="note">Signals run from 9 Jan 2025 to 17 Jun 2026, then 1 Jul to 17 Nov 2026. Observations end on 30 Jun and 30 Nov respectively.</p></div>
+</div></div>
+</section>
+<footer>Offline research replay. No account access or order routing. Derived from <a href="https://github.com/binance/binance-public-data">Binance Vision</a> trades and candles. Aggregated and simulated under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md">Dataset terms</a>.</footer>
+<noscript>Enable JavaScript to explore the replay locally.</noscript>
+</main>
+<script type="application/json" id="observations">
+[["2025-01-09","2026-06-17",100,1575,[["1000BONK","2025-07-03","2025-07-16","Full",3784.09469,32273.468],
+["1000BONK","2025-07-04","2025-07-16","Full",3573.71575,32273.468],
+["1000BONK","2025-07-05","2025-07-16","Full",3405.83679,32273.468],
+["1000BONK","2025-07-06","2025-07-16","Full",3143.08847,32273.468],
+["XLM","2025-07-07","2025-07-14","Full",237.800366,823.929411],
+["XLM","2025-07-08","2025-07-14","Full",239.957307,823.929411],
+["WLD","2025-09-07","2025-09-09","Zero",61.7787333,-13.831112],
+["WLD","2025-09-08","2025-09-09","Partial",57.6836995,24.099054],
+["FIL","2025-11-02","2025-11-07","Full",35.6429997,102.849001],
+["FIL","2025-11-03","2025-11-07","Full",35.7285771,102.849001],
+["FIL","2025-11-07","2025-11-07","Full",31.4774244,102.849001],
+["WLD","2026-05-22","2026-06-03","Full",221.690166,1835.92182],
+["WLD","2026-05-23","2026-06-03","Full",220.051052,1835.92182],
+["WLD","2026-05-24","2026-06-04","Full",198.545062,1945.88637],
+["WLD","2026-05-25","2026-06-04","Full",203.222293,1945.88637]]],
+["2025-01-09","2026-06-17",50,1575,[["1000BONK","2025-04-12","2025-04-25","Full",4754.29789,20603.9518],
+["1000BONK","2025-04-13","2025-04-26","Full",4287.84105,18852.2674],
+["1000BONK","2025-04-14","2025-04-25","Full",4736.14016,20603.9518],
+["1000BONK","2025-04-15","2025-04-25","Full",4654.66136,20603.9518],
+["1000BONK","2025-04-16","2025-04-25","Full",5060.25755,20603.9518],
+["ETH","2025-05-06","2025-05-13","Full",0.032715636,0.117411049],
+["AAVE","2025-05-07","2025-05-20","Full",0.334798411,1.99254639],
+["AAVE","2025-05-08","2025-05-20","Full",0.346189424,1.99254639],
+["SEI","2025-06-20","2025-06-24","Full",307.934866,1422.02626],
+["SEI","2025-06-21","2025-06-24","Full",291.640419,1422.02626],
+["SEI","2025-06-22","2025-06-25","Full",279.585766,1616.48496],
+["SEI","2025-06-23","2025-06-24","Full",298.514591,1422.02626],
+["1000BONK","2025-06-29","2025-07-06","Full",4034.9654,17941.7011],
+["1000BONK","2025-07-03","2025-07-07","Full",3784.09469,20643.3991],
+["1000BONK","2025-07-04","2025-07-12","Full",3573.71575,33943.1862],
+["ARB","2025-07-05","2025-07-18","Full",183.658777,183.934994],
+["1000BONK","2025-07-05","2025-07-12","Full",3405.83679,33943.1862],
+["ARB","2025-07-06","2025-07-18","Full",181.475029,183.934994],
+["1000BONK","2025-07-06","2025-07-15","Full",3143.08847,32273.468],
+["XLM","2025-07-07","2025-07-11","Zero",237.800366,-116.582703],
+["1000BONK","2025-07-07","2025-07-16","Full",2701.69796,32273.468],
+["XLM","2025-07-08","2025-07-11","Zero",239.957307,-116.582703],
+["1000BONK","2025-07-08","2025-07-16","Full",2612.41209,32273.468],
+["UNI","2025-07-09","2025-07-21","Full",7.77377687,14.9470487],
+["1000BONK","2025-07-09","2025-07-16","Full",2702.43392,32273.468],
+["XLM","2025-07-10","2025-07-13","Full",206.658367,449.580443],
+["1000BONK","2025-07-10","2025-07-16","Full",2831.09677,32273.468],
+["XLM","2025-07-11","2025-07-13","Full",196.493611,449.580443],
+["1000BONK","2025-07-11","2025-07-16","Full",2503.63026,32273.468],
+["1000BONK","2025-07-12","2025-07-16","Full",2650.21414,32273.468],
+["1000BONK","2025-07-13","2025-07-16","Full",2365.24714,32273.468],
+["WLD","2025-09-07","2025-09-08","Zero",61.7787333,-13.831112],
+["WLD","2025-09-08","2025-09-08","Zero",57.6836995,-13.831112],
+["FIL","2025-11-02","2025-11-07","Full",35.6429997,102.849001],
+["FIL","2025-11-03","2025-11-07","Full",35.7285771,102.849001],
+["NEAR","2025-11-07","2025-11-08","Full",28.425888,49.9457035],
+["FIL","2025-11-07","2025-11-07","Full",31.4774244,102.849001],
+["UNI","2025-11-10","2025-11-10","Zero",9.05994057,-1.10464439],
+["1000PEPE","2025-12-31","2026-01-03","Full",14387.4624,36400.6854],
+["INJ","2026-04-30","2026-05-13","Full",17.1340845,61.5827905],
+["INJ","2026-05-02","2026-05-13","Full",16.3392285,61.5827905],
+["INJ","2026-05-03","2026-05-13","Full",15.672409,61.5827905],
+["INJ","2026-05-18","2026-05-30","Full",13.0649275,81.3484304],
+["NEAR","2026-05-19","2026-05-23","Full",36.6300366,167.995419],
+["NEAR","2026-05-20","2026-05-23","Full",37.155936,167.995419],
+["NEAR","2026-05-21","2026-05-25","Full",34.9728611,217.144685],
+["NEAR","2026-05-22","2026-05-26","Full",30.9054047,238.633425],
+["WLD","2026-05-22","2026-05-26","Full",221.690166,1023.71992],
+["WLD","2026-05-23","2026-05-26","Full",220.051052,1023.71992],
+["WLD","2026-05-24","2026-06-02","Full",198.545062,1835.92182],
+["WLD","2026-05-25","2026-06-01","Full",203.222293,1699.96063],
+["WLD","2026-05-26","2026-06-03","Full",180.211352,1835.92182],
+["WLD","2026-05-27","2026-06-03","Full",158.476596,1835.92182],
+["XLM","2026-05-28","2026-05-29","Full",363.060747,655.345596],
+["WLD","2026-05-28","2026-06-03","Full",174.71033,1835.92182],
+["WLD","2026-05-31","2026-06-03","Full",173.03433,1835.92182],
+["WLD","2026-06-01","2026-06-03","Full",170.01945,1835.92182],
+["WLD","2026-06-07","2026-06-15","Full",143.88158,964.766229],
+["WLD","2026-06-08","2026-06-17","Full",126.243498,1018.38348]]],
+["2025-01-09","2026-06-17",25,1575,[["LTC","2025-01-10","2025-01-16","Full",0.58253875,1.09155029],
+["XRP","2025-01-12","2025-01-16","Full",23.1061719,111.753659],
+["XRP","2025-01-13","2025-01-15","Full",23.7800366,118.327366],
+["XRP","2025-01-14","2025-01-15","Full",23.5971495,118.327366],
+["XRP","2025-01-15","2025-01-16","Full",22.3203126,111.753659],
+["LTC","2025-02-03","2025-02-16","Full",0.545889669,3.97793934],
+["LTC","2025-02-04","2025-02-14","Full",0.557130377,4.02547609],
+["BNB","2025-02-07","2025-02-13","Full",0.104159115,0.772022401],
+["BNB","2025-02-08","2025-02-13","Full",0.103085812,0.772022401],
+["ADA","2025-02-17","2025-03-02","Zero",77.2334365,-35.5424473],
+["ADA","2025-02-18","2025-03-02","Zero",73.6316298,-35.5424473],
+["TIA","2025-02-22","2025-03-02","Full",16.5952408,140.678992],
+["TIA","2025-02-25","2025-02-26","Full",18.3828936,60.4514891],
+["BCH","2025-03-01","2025-03-05","Full",0.18861718,0.55959785],
+["BCH","2025-03-04","2025-03-06","Full",0.185340047,0.711386221],
+["BCH","2025-03-05","2025-03-06","Full",0.185640624,0.711386221],
+["1000PEPE","2025-03-13","2025-03-26","Full",8565.43962,75425.4645],
+["1000PEPE","2025-03-14","2025-03-26","Full",8893.30946,75425.4645],
+["1000PEPE","2025-03-15","2025-03-26","Full",8436.75103,75425.4645],
+["1000PEPE","2025-03-16","2025-03-26","Full",8348.71166,75425.4645],
+["1000PEPE","2025-03-17","2025-03-25","Full",9040.81312,75425.4645],
+["1000PEPE","2025-03-18","2025-03-26","Full",8063.26242,75425.4645],
+["1000PEPE","2025-03-19","2025-03-26","Full",8178.25722,75425.4645],
+["1000BONK","2025-03-22","2025-03-24","Full",5029.47271,14235.938],
+["1000BONK","2025-03-23","2025-03-26","Full",4917.69742,22701.6167],
+["1000PEPE","2025-03-24","2025-03-26","Full",8107.74348,75425.4645],
+["AVAX","2025-04-10","2025-04-23","Full",3.22954856,18.5042018],
+["AVAX","2025-04-11","2025-04-23","Full",3.25213405,18.5042018],
+["1000PEPE","2025-04-11","2025-04-22","Full",8875.40774,8875.40774],
+["1000BONK","2025-04-12","2025-04-23","Full",4754.29789,12789.2326],
+["1000BONK","2025-04-13","2025-04-25","Full",4287.84105,20603.9518],
+["1000BONK","2025-04-14","2025-04-23","Full",4736.14016,12789.2326],
+["1000BONK","2025-04-15","2025-04-23","Full",4654.66136,12789.2326],
+["1000BONK","2025-04-16","2025-04-22","Full",5060.25755,8880.90628],
+["SEI","2025-04-16","2025-04-26","Full",352.420423,1414.11834],
+["SEI","2025-04-17","2025-04-25","Full",355.366027,1414.11834],
+["SEI","2025-04-18","2025-04-25","Full",355.366027,1414.11834],
+["SEI","2025-04-19","2025-04-28","Full",350.965858,1414.11834],
+["SUI","2025-04-23","2025-04-24","Zero",22.3219866,-42.3814996],
+["1000BONK","2025-04-23","2025-04-25","Full",3908.3263,20603.9518],
+["SUI","2025-04-24","2025-04-25","Zero",20.0856452,-24.5743947],
+["1000BONK","2025-04-24","2025-04-25","Full",3992.47498,20603.9518],
+["WLD","2025-04-25","2025-04-26","Full",64.6857308,121.515795],
+["1000BONK","2025-04-25","2025-04-25","Full",3822.24424,20603.9518],
+["1000BONK","2025-04-27","2025-05-09","Full",3226.22274,10942.4281],
+["1000BONK","2025-04-28","2025-05-09","Full",3195.0515,10942.4281],
+["WLD","2025-04-30","2025-05-11","Zero",54.8202335,-109.495463],
+["1000BONK","2025-04-30","2025-05-12","Partial",2953.15586,1518.5404],
+["1000BONK","2025-05-01","2025-05-12","Partial",3054.06924,1518.5404],
+["WLD","2025-05-02","2025-05-11","Zero",56.770443,-109.495463],
+["1000BONK","2025-05-02","2025-05-10","Full",3170.37601,7939.81464],
+["ETH","2025-05-03","2025-05-09","Full",0.0323284613,0.0920201818],
+["AAVE","2025-05-03","2025-05-09","Full",0.341052023,2.33000291],
+["AAVE","2025-05-04","2025-05-10","Full",0.334459794,2.33000291],
+["AAVE","2025-05-05","2025-05-09","Full",0.348112811,2.33000291],
+["SEI","2025-05-05","2025-05-10","Full",292.213105,827.310898],
+["ETH","2025-05-06","2025-05-09","Full",0.032715636,0.0920201818],
+["AAVE","2025-05-06","2025-05-10","Full",0.336692174,2.33000291],
+["AAVE","2025-05-07","2025-05-10","Full",0.334798411,2.33000291],
+["AAVE","2025-05-08","2025-05-09","Full",0.346189424,2.33000291],
+["AAVE","2025-05-09","2025-05-20","Full",0.288698271,1.99254639],
+["1000PEPE","2025-05-09","2025-05-09","Full",5352.28298,5352.28298],
+["1000PEPE","2025-05-10","2025-05-22","Full",4811.91013,36228.3275],
+["WLD","2025-05-13","2025-05-22","Zero",46.3653291,-9.62546152],
+["1000PEPE","2025-05-16","2025-05-23","Full",4572.2128,34709.1681],
+["AAVE","2025-05-18","2025-05-27","Full",0.268064893,2.40593023],
+["UNI","2025-05-29","2025-06-10","Full",8.69722524,74.2574978],
+["UNI","2025-05-30","2025-06-10","Full",9.0792876,74.2574978],
+["UNI","2025-05-31","2025-06-10","Full",9.60061444,74.2574978],
+["UNI","2025-06-01","2025-06-10","Full",9.84352729,74.2574978],
+["UNI","2025-06-02","2025-06-10","Full",9.43624121,74.2574978],
+["UNI","2025-06-03","2025-06-10","Full",9.23995801,74.2574978],
+["UNI","2025-06-04","2025-06-10","Full",8.97795015,74.2574978],
+["AAVE","2025-06-06","2025-06-10","Full",0.246424382,0.905568693],
+["UNI","2025-06-08","2025-06-10","Full",9.38269381,74.2574978],
+["SEI","2025-06-20","2025-06-23","Full",307.934866,1177.67564],
+["SEI","2025-06-21","2025-06-24","Full",291.640419,1422.02626],
+["SEI","2025-06-22","2025-06-24","Full",279.585766,1422.02626],
+["SEI","2025-06-23","2025-06-24","Full",298.514591,1177.67564],
+["SEI","2025-06-24","2025-06-24","Full",244.350614,1422.02626],
+["ARB","2025-06-28","2025-06-29","Zero",194.84062,-817.295454],
+["1000BONK","2025-06-29","2025-07-05","Full",4034.9654,14798.6126],
+["ARB","2025-07-01","2025-07-11","Full",172.582805,1066.80443],
+["SEI","2025-07-01","2025-07-11","Zero",211.677843,-549.281497],
+["ARB","2025-07-02","2025-07-11","Full",181.974349,1066.80443],
+["ARB","2025-07-03","2025-07-15","Full",171.19301,537.102353],
+["1000BONK","2025-07-03","2025-07-06","Full",3784.09469,17941.7011],
+["SUI","2025-07-04","2025-07-14","Full",19.6974783,40.4114988],
+["1000BONK","2025-07-04","2025-07-06","Full",3573.71575,17941.7011],
+["TIA","2025-07-04","2025-07-11","Zero",36.1363584,-58.3128247],
+["SUI","2025-07-05","2025-07-14","Full",20.7140206,40.4114988],
+["ARB","2025-07-05","2025-07-11","Full",183.658777,1066.80443],
+["1000BONK","2025-07-05","2025-07-06","Full",3405.83679,17941.7011],
+["ARB","2025-07-06","2025-07-11","Full",181.475029,1066.80443],
+["1000BONK","2025-07-06","2025-07-07","Full",3143.08847,20643.3991],
+["XLM","2025-07-07","2025-07-11","Zero",237.800366,-116.582703],
+["1000BONK","2025-07-07","2025-07-13","Full",2701.69796,32273.468],
+["TIA","2025-07-07","2025-07-11","Zero",36.7521669,-58.3128247],
+["XLM","2025-07-08","2025-07-11","Zero",239.957307,-116.582703],
+["1000BONK","2025-07-08","2025-07-15","Full",2612.41209,32273.468],
+["TIA","2025-07-08","2025-07-11","Zero",37.8553864,-58.3128247],
+["UNI","2025-07-09","2025-07-14","Full",7.77377687,14.9470487],
+["1000BONK","2025-07-09","2025-07-13","Full",2702.43392,32273.468],
+["TIA","2025-07-09","2025-07-11","Zero",37.2629332,-58.3128247],
+["UNI","2025-07-10","2025-07-18","Full",7.17327182,14.9470487],
+["XLM","2025-07-10","2025-07-11","Zero",206.658367,-116.582703],
+["1000BONK","2025-07-10","2025-07-12","Full",2831.09677,33943.1862],
+["XLM","2025-07-11","2025-07-11","Zero",196.493611,-116.582703],
+["1000BONK","2025-07-11","2025-07-15","Full",2503.63026,32273.468],
+["XLM","2025-07-12","2025-07-13","Full",165.293409,449.580443],
+["1000BONK","2025-07-12","2025-07-14","Full",2650.21414,32273.468],
+["XLM","2025-07-13","2025-07-14","Full",151.544909,823.929411],
+["1000BONK","2025-07-13","2025-07-16","Full",2365.24714,32273.468],
+["XRP","2025-07-14","2025-07-17","Full",20.9923504,20.9923504],
+["ADA","2025-07-14","2025-07-21","Full",80.8308114,80.8308114],
+["ETH","2025-07-31","2025-08-13","Full",0.0156285027,0.0567090504],
+["LTC","2025-08-03","2025-08-13","Full",0.561280618,3.07111741],
+["LINK","2025-08-09","2025-08-17","Full",2.9931015,18.8892433],
+["LINK","2025-08-10","2025-08-22","Full",2.71315053,30.6988766],
+["ARB","2025-08-10","2025-08-22","Full",125.736818,949.847298],
+["LINK","2025-08-11","2025-08-22","Full",2.69839111,30.6988766],
+["ARB","2025-08-11","2025-08-22","Full",127.514588,949.847298],
+["LINK","2025-08-12","2025-08-17","Full",2.82612333,18.8892433],
+["ARB","2025-08-16","2025-08-22","Full",123.724401,949.847298],
+["ARB","2025-08-20","2025-08-22","Full",125.896382,949.847298],
+["AVAX","2025-08-30","2025-09-10","Full",2.52905377,17.0251655],
+["SOL","2025-09-02","2025-09-14","Full",0.301814266,1.16522855],
+["1000BONK","2025-09-02","2025-09-12","Full",2941.19031,7068.99411],
+["AVAX","2025-09-03","2025-09-13","Full",2.43282011,11.6903161],
+["AVAX","2025-09-04","2025-09-17","Full",2.36233716,15.2583245],
+["AVAX","2025-09-06","2025-09-13","Full",2.43301899,11.6903161],
+["AVAX","2025-09-07","2025-09-13","Full",2.4426037,11.6903161],
+["WLD","2025-09-07","2025-09-08","Zero",61.7787333,-13.831112],
+["DOGE","2025-09-08","2025-09-13","Full",260.293027,1202.88022],
+["WLD","2025-09-08","2025-09-08","Zero",57.6836995,-13.831112],
+["DOGE","2025-09-09","2025-09-13","Full",246.40398,1202.88022],
+["WLD","2025-09-09","2025-09-09","Partial",37.930166,24.099054],
+["DOGE","2025-09-10","2025-09-13","Full",247.489957,1202.88022],
+["BNB","2025-09-24","2025-10-07","Full",0.0585363021,0.500830156],
+["BNB","2025-09-25","2025-10-07","Full",0.0584248383,0.500830156],
+["BNB","2025-09-26","2025-10-03","Full",0.0628889999,0.533696746],
+["BNB","2025-09-27","2025-10-06","Full",0.0619214064,0.512111044],
+["BNB","2025-09-30","2025-10-07","Full",0.0577659904,0.500830156],
+["APT","2025-10-01","2025-10-04","Full",13.5299835,48.2236403],
+["FIL","2025-11-02","2025-11-07","Full",35.6429997,102.849001],
+["FIL","2025-11-03","2025-11-07","Full",35.7285771,102.849001],
+["ETC","2025-11-05","2025-11-07","Full",4.17476571,4.17476571],
+["NEAR","2025-11-07","2025-11-07","Full",28.425888,28.425888],
+["FIL","2025-11-07","2025-11-07","Full",31.4774244,102.849001],
+["UNI","2025-11-10","2025-11-10","Zero",9.05994057,-1.10464439],
+["BCH","2025-11-21","2025-12-03","Full",0.123956288,0.903993181],
+["FIL","2025-12-24","2026-01-05","Full",45.4380225,125.125407],
+["ATOM","2025-12-26","2026-01-06","Full",30.4469614,88.267808],
+["APT","2025-12-26","2026-01-06","Full",37.4057749,247.729026],
+["ATOM","2025-12-27","2026-01-09","Full",29.1069973,57.8208466],
+["ATOM","2025-12-29","2026-01-09","Full",28.7138493,57.8208466],
+["1000PEPE","2025-12-31","2026-01-02","Full",14387.4624,26481.3731],
+["DOT","2026-01-01","2026-01-06","Full",33.2721126,53.5600591],
+["NEAR","2026-01-01","2026-01-13","Full",39.3415793,39.3415793],
+["1000PEPE","2026-01-02","2026-01-02","Full",12093.9107,26481.3731],
+["1000BONK","2026-01-04","2026-01-04","Zero",6379.14581,-9014.6297],
+["ATOM","2026-02-05","2026-02-18","Full",29.8664373,353.632465],
+["BCH","2026-02-06","2026-02-13","Full",0.131262949,1.26825996],
+["ATOM","2026-02-06","2026-02-16","Full",32.7593888,330.382822],
+["ATOM","2026-02-07","2026-02-18","Full",29.9868058,353.632465],
+["ATOM","2026-02-08","2026-02-18","Full",29.9415541,353.632465],
+["ATOM","2026-02-09","2026-02-18","Full",30.5563704,353.632465],
+["ATOM","2026-02-10","2026-02-18","Full",30.384793,353.632465],
+["ATOM","2026-02-11","2026-02-18","Full",31.0019841,353.632465],
+["ATOM","2026-02-12","2026-02-18","Full",30.6350023,353.632465],
+["NEAR","2026-03-02","2026-03-03","Full",51.8048821,197.245689],
+["ARB","2026-04-09","2026-04-16","Full",564.742026,3745.02623],
+["ARB","2026-04-10","2026-04-17","Full",552.16892,3745.02623],
+["INJ","2026-04-25","2026-05-08","Full",17.3741417,132.576475],
+["SEI","2026-04-27","2026-05-10","Partial",955.131732,906.70503],
+["INJ","2026-04-28","2026-05-11","Full",16.6221194,82.4552004],
+["SEI","2026-04-28","2026-05-10","Partial",983.539483,906.70503],
+["INJ","2026-04-29","2026-05-11","Full",16.687359,82.4552004],
+["APT","2026-04-30","2026-05-10","Full",60.1493629,120.08674],
+["INJ","2026-04-30","2026-05-09","Full",17.1340845,115.202333],
+["INJ","2026-05-02","2026-05-11","Full",16.3392285,82.4552004],
+["INJ","2026-05-03","2026-05-11","Full",15.672409,82.4552004],
+["OP","2026-05-07","2026-05-08","Partial",418.298029,344.567387],
+["NEAR","2026-05-08","2026-05-21","Full",40.4923874,149.251221],
+["INJ","2026-05-13","2026-05-13","Full",12.4370684,61.5827905],
+["INJ","2026-05-16","2026-05-29","Full",12.1875122,84.2744194],
+["INJ","2026-05-17","2026-05-26","Full",12.5896382,119.8433],
+["INJ","2026-05-18","2026-05-25","Full",13.0649275,119.8433],
+["NEAR","2026-05-19","2026-05-22","Full",36.6300366,139.664238],
+["INJ","2026-05-19","2026-05-29","Full",11.5805077,84.2744194],
+["NEAR","2026-05-20","2026-05-22","Full",37.155936,139.664238],
+["INJ","2026-05-20","2026-05-29","Full",12.0958768,84.2744194],
+["NEAR","2026-05-21","2026-05-22","Full",34.9728611,139.664238],
+["NEAR","2026-05-22","2026-05-23","Full",30.9054047,167.995419],
+["WLD","2026-05-22","2026-05-25","Full",221.690166,843.508572],
+["NEAR","2026-05-23","2026-05-25","Full",28.3311802,217.144685],
+["WLD","2026-05-23","2026-05-25","Full",220.051052,843.508572],
+["NEAR","2026-05-24","2026-06-03","Full",24.28552,284.402154],
+["INJ","2026-05-24","2026-05-29","Full",11.1551367,84.2744194],
+["WLD","2026-05-24","2026-05-26","Full",198.545062,1023.71992],
+["NEAR","2026-05-25","2026-06-03","Full",24.8637467,284.402154],
+["INJ","2026-05-25","2026-05-29","Full",11.6008204,84.2744194],
+["WLD","2026-05-25","2026-05-26","Full",203.222293,1023.71992],
+["WLD","2026-05-26","2026-05-26","Full",180.211352,1023.71992],
+["WLD","2026-05-27","2026-06-02","Full",158.476596,1835.92182],
+["XLM","2026-05-28","2026-05-28","Full",363.060747,363.060747],
+["WLD","2026-05-28","2026-06-01","Full",174.71033,1699.96063],
+["NEAR","2026-05-29","2026-06-03","Full",24.6169601,284.402154],
+["XLM","2026-05-29","2026-05-29","Full",292.284849,655.345596],
+["NEAR","2026-05-30","2026-06-03","Full",25.0310385,284.402154],
+["WLD","2026-05-31","2026-06-01","Full",173.03433,1699.96063],
+["WLD","2026-06-01","2026-06-01","Full",170.01945,1699.96063],
+["WLD","2026-06-02","2026-06-03","Full",135.961191,1835.92182],
+["WLD","2026-06-04","2026-06-16","Full",109.964547,930.173923],
+["WLD","2026-06-05","2026-06-16","Full",110.845083,930.173923],
+["WLD","2026-06-06","2026-06-16","Full",112.287888,930.173923],
+["WLD","2026-06-07","2026-06-08","Full",143.88158,1595.63585],
+["WLD","2026-06-08","2026-06-15","Full",126.243498,964.766229],
+["WLD","2026-06-09","2026-06-15","Full",119.790319,964.766229],
+["WLD","2026-06-10","2026-06-16","Full",117.126741,930.173923],
+["WLD","2026-06-14","2026-06-15","Full",118.715216,964.766229],
+["AAVE","2026-06-16","2026-06-26","Full",0.807759662,2.27139923]]],
+["2026-07-01","2026-11-17",100,420,[["NEAR","2026-09-13","2026-09-23","Full",25.1261332,238.816858],
+["NEAR","2026-09-15","2026-09-25","Full",24.1182372,217.171453],
+["NEAR","2026-09-16","2026-09-23","Full",25.4701795,238.816858],
+["NEAR","2026-09-17","2026-09-27","Full",22.727686,203.86498]]],
+["2026-07-01","2026-11-17",50,420,[["ARB","2026-08-21","2026-09-03","Full",654.971496,1539.26218],
+["UNI","2026-08-28","2026-09-05","Full",12.7079013,101.252928],
+["UNI","2026-08-29","2026-09-05","Full",13.4213776,101.252928],
+["UNI","2026-08-30","2026-09-05","Full",12.721481,101.252928],
+["ARB","2026-09-01","2026-09-05","Full",544.19281,1758.59427],
+["ARB","2026-09-02","2026-09-05","Full",539.213783,1758.59427],
+["ARB","2026-09-03","2026-09-06","Full",479.992013,1758.59427],
+["UNI","2026-09-05","2026-09-18","Full",9.63012612,51.4366602],
+["NEAR","2026-09-05","2026-09-18","Full",27.4050688,192.124998],
+["ARB","2026-09-05","2026-09-06","Full",451.759332,2094.64017],
+["ARB","2026-09-09","2026-09-21","Full",360.991021,917.030371],
+["NEAR","2026-09-10","2026-09-18","Full",23.9821956,192.124998],
+["NEAR","2026-09-11","2026-09-18","Full",24.3750244,192.124998],
+["INJ","2026-09-12","2026-09-24","Full",10.3808527,37.0560166],
+["NEAR","2026-09-13","2026-09-18","Full",25.1261332,192.124998],
+["NEAR","2026-09-15","2026-09-18","Full",24.1182372,192.124998],
+["NEAR","2026-09-16","2026-09-18","Full",25.4701795,192.124998],
+["FIL","2026-09-16","2026-09-26","Full",72.9995211,75.6593653],
+["UNI","2026-09-17","2026-09-22","Full",8.87487841,23.2286679],
+["NEAR","2026-09-17","2026-09-20","Full",22.727686,197.127799],
+["ARB","2026-09-17","2026-09-23","Full",354.287301,468.494107],
+["NEAR","2026-09-18","2026-09-23","Full",18.9204735,238.816858],
+["NEAR","2026-09-20","2026-09-27","Full",16.5896905,203.86498],
+["TIA","2026-10-07","2026-10-17","Full",121.725582,1205.74286],
+["TIA","2026-10-08","2026-10-16","Full",126.270279,985.935639],
+["TIA","2026-10-09","2026-10-17","Full",118.857447,1205.74286],
+["TIA","2026-10-10","2026-10-16","Full",125.94966,985.935639]]],
+["2026-07-01","2026-11-17",25,420,[["BCH","2026-07-01","2026-07-06","Full",0.297782828,1.30585492],
+["UNI","2026-07-18","2026-07-31","Full",16.3616849,123.424551],
+["ADA","2026-07-24","2026-08-06","Full",353.676824,1936.7997],
+["ADA","2026-08-09","2026-08-22","Zero",298.514591,-696.304694],
+["SOL","2026-08-10","2026-08-22","Full",0.780844937,1.56456856],
+["ATOM","2026-08-10","2026-08-22","Full",43.3215499,254.09571],
+["SOL","2026-08-11","2026-08-21","Full",0.783723628,1.56456856],
+["OP","2026-08-11","2026-08-22","Full",651.245181,651.245181],
+["WLD","2026-08-11","2026-08-22","Full",174.761625,1219.24142],
+["LINK","2026-08-12","2026-08-21","Full",6.78179441,57.7447886],
+["WLD","2026-08-12","2026-08-22","Full",177.259707,1219.24142],
+["LINK","2026-08-13","2026-08-19","Full",6.86549129,52.1021865],
+["WLD","2026-08-13","2026-08-22","Full",180.320538,1219.24142],
+["LINK","2026-08-14","2026-08-21","Full",6.70011363,57.7447886],
+["WLD","2026-08-14","2026-08-22","Full",174.659066,1219.24142],
+["LINK","2026-08-15","2026-08-21","Full",6.63883666,57.7447886],
+["WLD","2026-08-15","2026-08-22","Full",174.250028,1219.24142],
+["LINK","2026-08-16","2026-08-21","Full",6.28883355,57.7447886],
+["WLD","2026-08-16","2026-08-22","Full",170.506472,1219.24142],
+["LINK","2026-08-17","2026-08-21","Full",6.34244108,57.7447886],
+["WLD","2026-08-17","2026-08-22","Full",167.483989,1219.24142],
+["ETH","2026-08-18","2026-08-21","Full",0.0311203061,0.114187493],
+["LINK","2026-08-18","2026-08-21","Full",6.24070135,57.7447886],
+["NEAR","2026-08-18","2026-08-22","Zero",36.3615208,-0.887421346],
+["BTC","2026-08-19","2026-08-25","Full",0.00092008238,0.00092008238],
+["ETH","2026-08-19","2026-08-21","Full",0.0310488809,0.114187493],
+["LINK","2026-08-19","2026-08-21","Full",6.24397456,57.7447886],
+["ARB","2026-08-20","2026-09-01","Full",665.21915,1185.27553],
+["XRP","2026-08-21","2026-08-22","Full",46.9541765,87.8977791],
+["ARB","2026-08-21","2026-09-01","Full",654.971496,1185.27553],
+["UNI","2026-08-28","2026-09-01","Full",12.7079013,43.7726146],
+["UNI","2026-08-29","2026-09-01","Full",13.4213776,43.7726146],
+["INJ","2026-08-29","2026-09-08","Zero",11.564758,-50.2884924],
+["UNI","2026-08-30","2026-09-01","Full",12.721481,43.7726146],
+["INJ","2026-08-30","2026-09-08","Zero",11.5266866,-50.2884924],
+["UNI","2026-08-31","2026-09-03","Full",11.6121361,82.2089465],
+["UNI","2026-09-01","2026-09-05","Full",11.3855795,101.252928],
+["ARB","2026-09-01","2026-09-03","Full",544.19281,1539.26218],
+["UNI","2026-09-02","2026-09-06","Full",10.1872,109.699616],
+["FIL","2026-09-02","2026-09-13","Full",76.4203486,226.121363],
+["ARB","2026-09-02","2026-09-03","Full",539.213783,1539.26218],
+["UNI","2026-09-03","2026-09-06","Full",10.1732712,109.699616],
+["FIL","2026-09-03","2026-09-13","Full",74.5351985,226.121363],
+["ARB","2026-09-03","2026-09-05","Full",479.992013,1758.59427],
+["FIL","2026-09-04","2026-09-13","Full",75.1658158,226.121363],
+["ARB","2026-09-04","2026-09-05","Full",422.544257,1758.59427],
+["UNI","2026-09-05","2026-09-17","Full",9.63012612,53.2104428],
+["NEAR","2026-09-05","2026-09-11","Full",27.4050688,75.7622888],
+["ARB","2026-09-05","2026-09-05","Full",451.759332,1758.59427],
+["UNI","2026-09-06","2026-09-18","Full",8.44668788,51.4366602],
+["ARB","2026-09-06","2026-09-18","Full",336.045896,1187.92613],
+["UNI","2026-09-07","2026-09-18","Full",8.16289215,51.4366602],
+["UNI","2026-09-08","2026-09-18","Full",8.68200256,51.4366602],
+["ARB","2026-09-08","2026-09-18","Full",351.380222,1187.92613],
+["ARB","2026-09-09","2026-09-18","Full",360.991021,1187.92613],
+["INJ","2026-09-09","2026-09-19","Full",9.29768971,36.3854195],
+["NEAR","2026-09-10","2026-09-17","Full",23.9821956,173.204525],
+["INJ","2026-09-10","2026-09-19","Full",9.71183056,36.3854195],
+["NEAR","2026-09-11","2026-09-17","Full",24.3750244,173.204525],
+["INJ","2026-09-11","2026-09-19","Full",10.0208434,36.3854195],
+["INJ","2026-09-12","2026-09-19","Full",10.3808527,36.3854195],
+["DOT","2026-09-13","2026-09-26","Zero",58.4196776,-50.6563795],
+["NEAR","2026-09-13","2026-09-17","Full",25.1261332,173.204525],
+["INJ","2026-09-13","2026-09-19","Full",9.94383721,36.3854195],
+["DOT","2026-09-14","2026-09-26","Zero",59.6132294,-50.6563795],
+["FIL","2026-09-14","2026-09-26","Full",62.5775962,75.6593653],
+["INJ","2026-09-14","2026-09-19","Full",10.0887813,36.3854195],
+["NEAR","2026-09-15","2026-09-17","Full",24.1182372,173.204525],
+["FIL","2026-09-15","2026-09-26","Full",63.6482138,75.6593653],
+["NEAR","2026-09-16","2026-09-17","Full",25.4701795,173.204525],
+["FIL","2026-09-16","2026-09-19","Full",72.9995211,199.225331],
+["UNI","2026-09-17","2026-09-18","Full",8.87487841,51.4366602],
+["NEAR","2026-09-17","2026-09-18","Full",22.727686,192.124998],
+["ARB","2026-09-17","2026-09-18","Full",354.287301,1187.92613],
+["UNI","2026-09-18","2026-09-22","Full",7.6400731,23.2286679],
+["NEAR","2026-09-18","2026-09-20","Full",18.9204735,197.127799],
+["ARB","2026-09-18","2026-09-18","Full",335.970026,1187.92613],
+["NEAR","2026-09-19","2026-09-23","Full",15.8181795,238.816858],
+["NEAR","2026-09-20","2026-09-22","Full",16.5896905,225.359067],
+["NEAR","2026-09-21","2026-09-25","Full",14.2880004,217.171453],
+["NEAR","2026-09-22","2026-09-27","Full",13.9432676,203.86498],
+["NEAR","2026-09-23","2026-09-27","Full",13.457791,203.86498],
+["NEAR","2026-09-24","2026-09-27","Full",13.7436642,203.86498],
+["SEI","2026-09-25","2026-09-27","Full",953.143467,2577.95701],
+["TIA","2026-10-07","2026-10-10","Partial",121.725582,85.3503037],
+["TIA","2026-10-08","2026-10-10","Partial",126.270279,85.3503037],
+["TIA","2026-10-09","2026-10-11","Full",118.857447,184.342171],
+["TIA","2026-10-10","2026-10-10","Partial",125.94966,85.3503037],
+["TIA","2026-10-11","2026-10-17","Full",98.9918668,1205.74286],
+["TIA","2026-10-12","2026-10-17","Full",102.556529,1205.74286],
+["TIA","2026-10-13","2026-10-16","Full",112.309075,985.935639],
+["TIA","2026-10-14","2026-10-16","Full",103.862868,985.935639],
+["TIA","2026-10-15","2026-10-16","Full",107.793932,985.935639],
+["TIA","2026-10-16","2026-10-17","Full",100.870716,1205.74286],
+["1000PEPE","2026-10-23","2026-10-29","Full",13549.6949,105114.232],
+["1000PEPE","2026-10-25","2026-10-29","Full",13203.7465,105114.232],
+["1000PEPE","2026-10-26","2026-10-29","Full",13903.8587,105114.232],
+["1000PEPE","2026-10-27","2026-10-29","Full",13794.9453,105114.232]]]]
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const legs = [[3,2,.8883], [4,3,.8980], [7,30,.9635], [8,31,1.0319], [9,31,1.5693]];
+const prints = [197,1501,1695,771,453];
+const firstSecond = 1048;
+const lastSecond = firstSecond + prints.length - 1;
+const quantities = legs.map(([,rank,price]) => (rank <= 3 ? -1 : 1)*5000/84/price);
+const [a,b,claim,other,arrival] = quantities;
+const clock = sec => new Date(sec * 1000).toISOString().slice(11,19);
+const side = q => (q < 0 ? "Short " : q > 0 ? "Long " : "") + Math.abs(q).toFixed(2);
+function row(parent, values) {
+  const tr = $(parent).insertRow();
+  for (const item of values) tr.insertCell().textContent = item;
+}
+legs.forEach(([day,rank,price],i)=>row("legs",["Sep " + day,rank,price.toFixed(4),side(quantities[i])]));
+for (const n of prints) {
+  const bucket = document.createElement("div");
+  bucket.className = "bucket";
+  bucket.textContent = n.toLocaleString("en-US");
+  const bar = document.createElement("div");
+  bar.className = "bar";
+  bar.style.height = 73*n/Math.max(...prints) + "%";
+  bucket.append(bar);
+  $("plot").append(bucket);
+}
+function replay(time, omit3, omit4, bought=arrival) {
+  const pre = claim + other + (omit3 ? 0 : a) + (omit4 ? 0 : b);
+  const post = pre + bought;
+  // Inventory only increases once, so the last qualifying print gives the largest capacity.
+  const at = sec => sec >= time ? post : pre;
+  const last = at(lastSecond);
+  const capacity = Math.min(claim,Math.max(0,last));
+  return {time,omit3,omit4,post,last,at,capacity,edits:Number(time!==1200)+omit3+omit4};
+}
+const results = Array.from({length:4},()=>({total:0,full:0,best:null}));
+const samples = [];
+for (let t=1200; t>=60; --t) {
+  for (let mask=0; mask<4; ++mask) {
+    const trial = replay(t,Boolean(mask&1),Boolean(mask&2));
+    samples.push({time:t, omitted:Number(trial.omit3)+trial.omit4, full:trial.capacity===claim,
+      simple:t<=lastSecond && trial.post>=claim});
+    const group = results[trial.edits];
+    group.total++;
+    if (trial.capacity===claim) group.full++;
+    // Break ties by retaining more original signals, then by the smallest time shift.
+    if (!group.best || trial.capacity>group.best.capacity ||
+         (trial.capacity===group.best.capacity && group.best.time===1200 && trial.time!==1200))
+      group.best=trial;
+  }
+}
+results.forEach((r,i)=>row("search",[i,r.total,r.full,r.best.capacity.toFixed(2)]));
+const solution = results.find(r=>r.full>0).best;
+$("minimum").textContent = "The search found a minimum of " + solution.edits + " changes across " +
+  results.reduce((n,r)=>n+r.total,0).toLocaleString("en-US") + " combinations. Even the best single change covers only " +
+  results[1].best.capacity.toFixed(2) + " WLD.";
+
+// Moving a cutoff one second only flips rows one vote below the threshold.
+function fit(train) {
+  let best=Infinity, rules=[];
+  for (let votes=1; votes<=3; votes++) {
+    const delta = new Int16Array(1201);
+    let errors=0;
+    for (const s of train) {
+      if ((s.omitted>=votes)!==s.full) errors++;
+      if (s.omitted===votes-1) delta[s.time]+=s.full ? -1 : 1;
+    }
+    for (let cutoff=60; cutoff<=1200; cutoff++) {
+      errors+=delta[cutoff];
+      if (errors<best) { best=errors; rules=[]; }
+      if (errors===best) rules.push({votes,cutoff});
+    }
+  }
+  return rules.sort((a,b)=>a.cutoff-b.cutoff || a.votes-b.votes);
+}
+const predicts = (rule,time,omitted) => omitted+(time<=rule.cutoff)>=rule.votes;
+function disputed(rules,time,omitted) {
+  const first=predicts(rules[0],time,omitted);
+  return rules.some(rule=>predicts(rule,time,omitted)!==first);
+}
+function evaluate(hidden) {
+  const rules=fit(samples.filter(s=>!hidden(s.time)));
+  const test=samples.filter(s=>hidden(s.time));
+  let errors=0, deferred=0, wrong=0, simple=0;
+  for (const s of test) {
+    const answer=predicts(rules[0],s.time,s.omitted);
+    if (answer!==s.full) errors++;
+    if (s.simple!==s.full) simple++;
+    if (disputed(rules,s.time,s.omitted)) deferred++;
+    else if (answer!==s.full) wrong++;
+  }
+  return {rules,count:test.length,simple,errors,deferred,wrong};
+}
+const even=evaluate(t=>t%2===0), odd=evaluate(t=>t%2===1);
+const inMinute=t=>Math.floor(t/60)===17;
+const gap=evaluate(inMinute);
+const sensitive=samples.filter(s=>inMinute(s.time) && s.omitted===1);
+const resolved=sensitive.filter(s=>!disputed(gap.rules,s.time,s.omitted)).length;
+$("coverage").textContent="In the hidden minute, the cautious rule answers "+resolved+" of "+sensitive.length+
+  " timing-sensitive cases. All 120 decisions it makes concern accounts with either both shorts or neither.";
+for (const [key,label] of [["count","Cases tested"],["simple","Clock + size errors"],["errors","Fitted rule errors"],
+                           ["deferred","Cases deferred"],["wrong","Errors on the rest"]]) {
+  row("scores",[label,(even[key]+odd[key]).toLocaleString("en-US"),gap[key]]);
+}
+$("ties").textContent = "Without 00:17, "+gap.rules.length+" cutoffs from "+clock(gap.rules[0].cutoff)+
+  " to "+clock(gap.rules.at(-1).cutoff)+" fit equally well. All require "+gap.rules[0].votes+" votes.";
+
+function render() {
+  const s = replay(Number($("activation").value), $("sep3").checked, $("sep4").checked);
+  $("time").textContent = clock(s.time);
+  $("activation").setAttribute("aria-valuetext",clock(s.time)+" UTC");
+  $("back").disabled = s.time===60;
+  $("next").disabled = s.time===1200;
+  $("edits").textContent = s.edits + (s.edits===1 ? " change" : " changes");
+  $("cap").textContent = s.capacity.toFixed(2);
+  const pct = s.capacity/claim*100;
+  $("used").style.width = pct+"%";
+  $("summary").textContent = (pct===0 || pct===100 ? pct : pct.toFixed(2)) + "% of the claimed exit";
+  const omitted=Number(s.omit3)+s.omit4;
+  const misses = model => predicts(model.rules[0],s.time,omitted)!==(s.capacity===claim);
+  const parity=s.time%2 ? odd : even;
+  $("miss").hidden = !misses(parity);
+  $("gapMiss").hidden = !inMinute(s.time) || !misses(gap);
+  $("uncertain").hidden = !$("miss").hidden || !$("gapMiss").hidden ||
+    !(disputed(parity.rules,s.time,omitted) || (inMinute(s.time) && disputed(gap.rules,s.time,omitted)));
+  $("verifyTime").hidden = $("miss").hidden && $("gapMiss").hidden && $("uncertain").hidden;
+  $("verifyTime").textContent = "Defer the model call. Check the buy fill time and net position against the last qualifying trade at 00:17:32.767.";
+  $("reason").textContent = s.last<=0 ?
+    "At the last qualifying trade the account was short "+(-s.last).toFixed(2)+" WLD. The new long arrived too late." :
+    s.last<claim ? "At the last qualifying trade, only "+s.last.toFixed(2)+" WLD were net long. The shorts offset the rest." :
+    "Enough WLD were net long while the price qualified. A trade receipt would still be needed.";
+  const choice=$("fill").value;
+  const unknown=choice==="unknown";
+  const fill=choice==="max" ? s.capacity : unknown ? null : Number(choice);
+  const invalid=fill>s.capacity;
+  $("hold").textContent = unknown ? "Unconfirmed" : invalid ? "Over limit" : side(s.post-fill)+" WLD";
+  $("retire").textContent = side(s.post-claim)+" WLD";
+  if (unknown) $("effect").textContent = "Adjustment paused. Verify the fill report and net position. An unknown fill is not a zero fill.";
+  else if (invalid) $("effect").textContent = "This fill exceeds the exit limit. Choose a smaller fill or change the scenario.";
+  else {
+    const remaining=Math.min(s.post,claim)-fill;
+    $("effect").textContent = "Retiring the leg would require "+
+      (remaining>0 ? "closing "+remaining.toFixed(2)+" WLD" : "no further reduction")+
+      (s.post<claim ? ". Opening a short of "+(claim-s.post).toFixed(2)+" WLD requires a separate order." :
+        ". No new short is required.");
+  }
+  let overlap=0;
+  Array.from($("plot").children).forEach((el,i)=>{
+    const positive=s.at(firstSecond+i)>0;
+    el.classList.toggle("active",positive);
+    if (positive) overlap+=prints[i];
+  });
+  $("overlap").textContent = overlap.toLocaleString("en-US")+" of 4,617 trades coincided with a net long.";
+}
+function apply(s) {
+  $("activation").value = s.time;
+  $("sep3").checked = s.omit3;
+  $("sep4").checked = s.omit4;
+  render();
+}
+for (const id of ["activation","sep3","sep4","fill"]) $(id).oninput = render;
+$("back").onclick = () => { $("activation").stepDown(); render(); };
+$("next").onclick = () => { $("activation").stepUp(); render(); };
+$("edge").onclick = () => { $("activation").value = lastSecond; render(); };
+$("reset").onclick = () => { $("fill").value="0"; apply(results[0].best); };
+$("solve").onclick = () => apply(solution);
+$("single").onclick = () => { apply(results[1].best); $("cap").scrollIntoView({block:"center"}); };
+$("challenge").onclick = () => { apply(replay(firstSecond,true,false)); $("cap").scrollIntoView({block:"center"}); };
+render();
+
+const buttons = document.querySelectorAll(".switcher button");
+function choose(panel) {
+  for (const button of buttons) {
+    const target = button.getAttribute("aria-controls");
+    button.setAttribute("aria-pressed", target === panel);
+    $(target).hidden = target !== panel;
+  }
+  $("proofLink").href = "#"+$(panel).querySelector(".proof").id;
+}
+for (const button of buttons) button.onclick = () => choose(button.getAttribute("aria-controls"));
+const linked = $(location.hash.slice(1))?.closest("main > section");
+if (linked) choose(linked.id);
+
+const frozen = fit(samples)[0];
+const count = n => n.toLocaleString("en-US");
+function buyGrid(bought) {
+  const trials = [];
+  let pairs = 0;
+  for (let t=60; t<=1200; t++) {
+    const full = [0,1,2,3].map(m => replay(t, !!(m&1), !!(m&2), bought).capacity === claim);
+    if (full[1] !== full[2]) pairs++;
+    full.forEach((yes,m) => trials.push({time:t, omitted:(m&1)+(m>>1), full:yes}));
+  }
+  const refit = fit(trials)[0];
+  const errors = rule => trials.filter(s => predicts(rule,s.time,s.omitted) !== s.full).length;
+  return {pairs,errors:errors(refit),original:errors(frozen)};
+}
+$("thresholds").textContent = "Without Sep 3 the account needs about "+(-b-other).toFixed(6)+
+  " WLD of new buying to cover the exit. Without Sep 4 it needs about "+(-a-other).toFixed(6)+" WLD. Nine lies between these thresholds.";
+function showBuy(bought) {
+  const known = bought !== null;
+  $("buy").disabled = !known;
+  $("amount").textContent = known ? bought.toFixed(2)+" WLD" : "Unknown";
+  $("buy").setAttribute("aria-valuetext", $("amount").textContent);
+  if (known) $("buy").value = Math.round(bought*100);
+  $("pair").replaceChildren();
+  const print = n => n.toFixed(3);
+  const time = 1019;
+  const before = [claim+other+b,claim+other+a];
+  row("pair",["Prior net",...before.map(print)]);
+  row("pair",["Buy needed",...before.map(x=>print(claim-x))]);
+  if (!known) {
+    $("buyDecision").textContent = "Check the buy receipt.";
+    $("buyWhy").textContent = "Verify cumulative units filled by the price event. An order size alone cannot tell us how many units arrived.";
+    $("floor").textContent = "Calculation paused";
+    $("refit").textContent = "Choose a confirmed amount to compare the accounts.";
+    return;
+  }
+  const accounts = [replay(time,true,false,bought),replay(time,false,true,bought)];
+  const possible = accounts.map(r=>r.capacity===claim);
+  const original = predicts(frozen,time,1) ? "Full" : "Shortfall";
+  row("pair",["New net",...accounts.map(r=>print(r.post))]);
+  row("pair",["Exit limit",...accounts.map(r=>print(r.capacity))]);
+  row("pair",["Old rule",original,original]);
+  row("pair",["Inventory",...possible.map(ok=>ok?"Full":"Partial")]);
+  $("pair").lastChild.className="highlight";
+  const split = possible[0] !== possible[1];
+  $("buyDecision").textContent = split ? "Check which short remains." :
+    possible[0] ? "Both have enough." : "Neither has enough.";
+  $("buyWhy").textContent = split ?
+    "Defer. Omitting Sep 3 leaves enough. Omitting Sep 4 leaves a "+print(claim-accounts[1].capacity)+" WLD gap. Check the remaining short’s size." :
+    possible[0] ? "Both inventory checks pass. Verify actual exit fills before retiring the long." :
+    "The original rule calls both full. Reconcile the partial buy before crediting either sale.";
+  const {pairs,errors,original:oldErrors} = buyGrid(bought);
+  $("floor").textContent = count(errors)+" / "+count(samples.length)+" errors after refitting";
+  $("refit").textContent = "Original errors: "+count(oldErrors)+". "+count(pairs)+" conflicting pairs set the minimum. Deferring both sides would leave "+
+    count(2*pairs)+" cases unresolved.";
+}
+$("buy").oninput = () => showBuy($("buy").value === $("buy").max ? arrival : Number($("buy").value)/100);
+$("nine").onclick = () => showBuy(9);
+$("ten").onclick = () => showBuy(10);
+$("allBuy").onclick = () => showBuy(arrival);
+$("unknownBuy").onclick = () => showBuy(null);
+showBuy(9);
+
+const inventory = replay(1200,false,false).post;
+const separate = Math.min(inventory,claim)+Math.min(inventory,other);
+const wld = n => n.toFixed(2)+" WLD";
+$("duplicated").textContent = wld(separate);
+$("pooled").textContent = wld(inventory);
+function share() {
+  const first = Number($("priority").value);
+  const second = first===7 ? 8 : 7;
+  const limit = Math.min(inventory,first===7 ? claim : other);
+  const choice = $("firstFill").value;
+  const waiting = choice==="unknown";
+  const used = choice==="max" ? limit : waiting ? null : Number(choice);
+  const left = waiting ? null : Math.min(inventory-used,second===7 ? claim : other);
+  $("firstLabel").textContent = "Sep "+first+" fill";
+  $("secondLabel").textContent = "Sep "+second+" limit";
+  $("nextClaim").textContent = "Second order · Sep "+second+" long";
+  $("pool").classList.toggle("wait",waiting);
+  $("spent").style.width = (waiting ? 0 : 100*used/separate)+"%";
+  $("free").style.width = (waiting ? 0 : 100*left/separate)+"%";
+  $("taken").textContent = waiting ? "Unknown" : wld(used);
+  $("remaining").textContent = waiting ? "Pending" : wld(left);
+  $("left").textContent = waiting ? "Check the first order." : wld(left)+" available";
+  $("legend").textContent = waiting ? "Allocation pending. Both orders draw on the same position." :
+    "Sep "+first+" uses "+wld(used)+" (blue). Sep "+second+" has up to "+wld(left)+" left (teal).";
+  $("sharedCheck").textContent = waiting ?
+    "Pause the second order. Check whether the first order is final, its cumulative fill and any open reservations. Reconcile the net position." :
+    "The first order is final in this scenario. Checking both in isolation would count the same "+wld(separate-inventory)+" twice.";
+}
+$("priority").onchange = $("firstFill").onchange = share;
+share();
+
+const observations = JSON.parse($("observations").textContent);
+const matching = () => observations.filter(g => g[2]===Number($("gain").value));
+function inspectSignal() {
+  const [symbol,,date,state,q,net] = matching()[Number($("period").value)][4][Number($("sample").value)];
+  const units = n => n.toLocaleString("en-US",{maximumSignificantDigits:6})+" "+symbol;
+  $("sampleResult").textContent = state==="Full" ? "Full size fits" : state==="Partial" ? "Partial only" : "No capacity";
+  $("touchDay").textContent = date;
+  $("sampleClaim").textContent = units(q);
+  $("sampleNet").textContent = units(net);
+  $("sampleCap").textContent = units(state==="Early" ? 0 : Math.min(q,Math.max(0,net)));
+  $("sampleCheck").textContent = {
+    Full:"The net long covers this claim in isolation. Check for competing orders and actual fills.",
+    Partial:"The shorts absorb part of the long. Check outstanding claims on the remaining units.",
+    Zero:"There was no net long to reduce. Verify the signed position at the touch.",
+    Early:"The signal had not yet entered the book. Verify its activation time."
+  }[state];
+}
+function selectWindow() {
+  const data = matching()[Number($("period").value)][4];
+  $("sample").replaceChildren();
+  data.forEach(([s,day,,state],i) => $("sample").add(new Option(s+" · "+day+" · "+state,i)));
+  $("sample").selectedIndex = Math.max(0,data.findIndex(r=>r[3]!=="Full"));
+  inspectSignal();
+}
+function compareWindows() {
+  const groups=matching();
+  const table=$("marketRows");
+  table.replaceChildren();
+  const add = (label,measure) => row("marketRows",[label,...groups.map(g=>count(measure(g[4],g[3])))]);
+  add("Signals",(_,n)=>n);
+  add("Price hits",r=>r.length);
+  add("Full size",r=>r.filter(x=>x[3]==="Full").length);
+  add("Partial",r=>r.filter(x=>x[3]==="Partial").length);
+  add("No capacity",r=>r.filter(x=>x[3]==="Zero" || x[3]==="Early").length);
+  add("Symbols hit",r=>new Set(r.map(x=>x[0])).size);
+  add("Touch dates",r=>new Set(r.map(x=>x[2])).size);
+  table.rows[2].className="highlight";
+  const later=groups[1][4];
+  const short=later.filter(r=>r[3]!=="Full").length;
+  $("marketNote").textContent = "Later sample: "+short+" of "+later.length+" hits fell short of full size. "+
+    ($("gain").value==="100" ? "All four hits came from NEAR. Try +25% for a wider sample." :
+      "These are sensitivity checks on the same signal dates.");
+  selectWindow();
+}
+$("sample").onchange=inspectSignal;
+$("period").onchange=selectWindow;
+$("gain").onchange=compareWindows;
+compareWindows();
+</script>
+</body>
+</html>
